@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Афиша Казани — карта событий</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/leaflet.js" defer></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="">Афиша Казани</a>
+    <label class="search"><i data-icon="search"></i>
+      <input id="search" type="search" placeholder="Поиск событий, артистов и мест" aria-label="Поиск событий, артистов и мест">
+    </label>
+    <div class="filters">
+      <label class="control"><i data-icon="shapes"></i><span id="genreText">Все жанры</span><i data-icon="chevron-down"></i>
+        <select id="genre" aria-label="Жанр"><option value="">Все жанры</option></select>
+      </label>
+      <button class="control" id="dates"><i data-icon="calendar-days"></i><span>Все даты</span><i data-icon="chevron-down"></i></button>
+    </div>
+    <button class="control" id="favorites" aria-pressed="false" aria-label="Избранное"><i data-icon="heart"></i><span>Избранное</span></button>
+  </header>
+  <main>
+    <aside aria-label="Список событий">
+      <div class="heading">
+        <button id="back" class="icon" hidden aria-label="Вернуться ко всем событиям"><i data-icon="arrow-left"></i></button>
+        <h1>Все события</h1><span id="count" aria-live="polite"></span>
+        <label class="sort"><i data-icon="arrow-up-down"></i><span>По дате</span>
+          <select aria-label="Сортировка" id="sort">
+            <option value="date">По дате</option><option value="price">Дешевле</option><option value="expensive">Дороже</option>
+          </select>
+        </label>
+      </div>
+      <div id="list"><p class="empty" role="status">Загружаем события…</p></div>
+    </aside>
+    <section aria-label="Карта Казани">
+      <div id="map" aria-label="Интерактивная карта событий"></div>
+      <button class="icon floating" id="expand" title="Развернуть карту" aria-label="Развернуть карту"><i data-icon="maximize"></i></button>
+      <div class="tools">
+        <div class="floating">
+          <button class="icon" id="plus" aria-label="Приблизить" title="Приблизить"><i data-icon="plus"></i></button>
+          <button class="icon" id="minus" aria-label="Отдалить" title="Отдалить"><i data-icon="minus"></i></button>
+        </div>
+        <button class="icon floating" id="fit" aria-label="Показать все точки" title="Показать все точки"><i data-icon="locate-fixed"></i></button>
+      </div>
+      <div class="legend floating"><b>3</b>Группа событий <i data-icon="map-pin"></i>Одно событие</div>
+    </section>
+  </main>
+  <button id="switch" class="floating"><i data-icon="list"></i>Список</button>
+  <dialog id="calendar">
+    <form>
+      <h2>Даты событий</h2>
+      <label>С<input type="date" name="from"></label>
+      <label>По<input type="date" name="to"></label>
+      <div class="actions"><button type="reset">Сбросить</button><button class="primary">Применить</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-label="Подробности события"></dialog>
+</body>
+</html>
